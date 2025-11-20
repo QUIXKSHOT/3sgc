@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Enter</title>
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        background: black;
+        overflow: hidden;
+        font-family: Arial, sans-serif;
+    }
+
+    /* Intro Screen */
+    #intro {
+        position: fixed;
+        inset: 0;
+        background: black;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        z-index: 20;
+        transition: opacity 1s ease;
+    }
+
+    #enterText {
+        color: white;
+        font-size: 40px;
+        letter-spacing: 3px;
+        cursor: pointer;
+        animation: blink 1.5s infinite alternate;
+    }
+
+    @keyframes blink {
+        from { opacity: .4; }
+        to { opacity: 1; }
+    }
+
+    /* Background */
+    #bg {
+        position: fixed;
+        inset: 0;
+        background: black;
+        z-index: 1;
+    }
+
+    /* Foreground tilted video box */
+    .video-container {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%) rotateX(10deg) rotateZ(-6deg); /* inward tilt */
+        transform-style: preserve-3d;
+        perspective: 800px;
+        width: 420px;
+        height: 245px;
+        background: white; /* white box when no video */
+        border: 5px solid white;
+        border-radius: 20px;
+        overflow: hidden;
+        opacity: 0;
+        transition: opacity 1.2s ease, transform 0.5s ease;
+        z-index: 5;
+    }
+
+    .video-container video {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+</style>
+
+</head>
+<body>
+
+<!-- INTRO SCREEN -->
+<div id="intro">
+    <div id="enterText">CLICK TO ENTER</div>
+</div>
+
+<!-- BLACK BACKGROUND -->
+<div id="bg"></div>
+
+<!-- TILTED VIDEO BOX -->
+<div class="video-container">
+    <video autoplay muted loop playsinline>
+        <!-- Replace the source below with your video -->
+        <source src="yourvideo.mp4" type="video/mp4">
+    </video>
+</div>
+
+<script>
+    const intro = document.getElementById("intro");
+    const videoBox = document.querySelector(".video-container");
+
+    document.getElementById("enterText").onclick = () => {
+        intro.style.opacity = "0";
+
+        setTimeout(() => intro.style.display = "none", 1000);
+
+        videoBox.style.opacity = "1";
+    };
+</script>
+
+</body>
+</html>
